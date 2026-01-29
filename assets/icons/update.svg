@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28.35 28.25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fac294;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #fac294;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <g id="Graph">
+      <g id="Update">
+        <g>
+          <path class="cls-2" d="M27.26,11.59S24.72,1,14.38,1C8.42,1,4.89,5.38,2.97,9.08"/>
+          <polygon class="cls-1" points="0 6.67 1.01 14.18 7.01 9.55 0 6.67"/>
+        </g>
+        <g>
+          <path class="cls-2" d="M1.94,17.76s3.21,9.49,12.87,9.49c5.38,0,8.73-3.76,10.64-7.09"/>
+          <polygon class="cls-1" points="28.35 22.68 27.59 15.14 21.44 19.57 28.35 22.68"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Extra-Light-AF65e984b02dabc.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Light-AF65e984b03555b.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Regular-AF65e984b03a43d.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Semi-Bold-AF65e984b03f0c1.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Bold-AF65e984b022635.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Extra-Bold-AF65e984b029057.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Heavitas Neue";
+  src: url("../assets/fonts/HeavitasNeue/Graphite-Heavitas-Neue-Black-AF65e984b01c19d.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Unistra";
+  src: url("../assets/fonts/Unistra/UnistraA-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Unistra";
+  src: url("../assets/fonts/Unistra/UnistraA-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Unistra";
+  src: url("../assets/fonts/Unistra/UnistraA-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Unistra B";
+  src: url("../assets/fonts/Unistra/UnistraB-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Unistra Symbol";
+  src: url("../assets/fonts/UnistraSymbol/UnistraSymbol-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*# sourceMappingURL=fonts.css.map */

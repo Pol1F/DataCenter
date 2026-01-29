@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18.53 31.25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ffb68d;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <g id="Graph">
+      <g id="Music_App" data-name="Music App">
+        <path class="cls-1" d="M0,16.15l7.67,7.47s-4.64,1.91-1.54,6.38c4.07,3.52,8.77-1.04,5.84-5.28-3.56-3.53-6.21-6.18-6.21-6.18l2.85-11.21,4.43,4.32s-4.6,2.26-1.41,6.5c3.85,3.62,9.4-1.5,5.68-5.44L4.26,0,0,16.15ZM6.83,5.91l-3.02,10.67-1.26-1.23,3.02-10.67,1.26,1.23Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

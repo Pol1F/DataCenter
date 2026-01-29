@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Center</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/mediaQueries.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/continentsLow.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/franceDepartmentsHigh.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="classique-menu">
+        <ul>
+          <li><a href="#panorama">Panorama</a></li>
+          <li><a href="#enjeux-majeurs">Enjeux majeurs</a></li>
+          <li><a href="#notre-impact">Notre impact</a></li>
+          <li><a href="#changer-ses-habitudes">Changer ses habitudes</a></li>
+          <li><a href="#agir-maintenant">Agir maintenant</a></li>
+        </ul>
+
+        <div class="burger">
+          <div class="line1"></div>
+          <div class="line2"></div>
+          <div class="line3"></div>
+        </div>
+      </nav>
+
+      <nav class="burger-menu">
+        <ul>
+          <li><a href="#panorama">Panorama</a></li>
+          <li><a href="#enjeux-majeurs">Enjeux majeurs</a></li>
+          <li><a href="#notre-impact">Notre impact</a></li>
+          <li><a href="#changer-ses-habitudes">Changer ses habitudes</a></li>
+          <li><a href="#agir-maintenant">Agir maintenant</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="header-full-screen">
+      <h1>DataCENTER</h1>
+      <p>L’envers du numérique</p>
+
+      <div class="data-left">
+        <img src="assets/img/Gauche.png" />
+      </div>
+      <div class="data-right">
+        <img src="assets/img/Droite.png" />
+      </div>
+    </div>
+
+    <div class="transition-gradient"></div>
+
+    <main>
+      <section class="section-1" style="margin-top: 100px">
+        <p>
+          À l’heure où le dérèglement climatique est au cœur des préoccupations,
+          les data centers occupent une part importante dans la consommation de
+          ressources. En effet, leur consommation excessive d’eau (souvent
+          potable) et d’électricité aggrave la pression sur ces ressources
+          essentielles. A chaque demande à l’intelligence artificielle, chaque
+          vidéo regardée, chaque fichier stocké, nous alimentons une machine
+          énergivore dont la croissance augmente de 40% par an. Sans
+          anticipation et sans évolution de nos usages, ce progrès risque de
+          devenir incontrôlé, sacrifiant l’eau, le climat, et l’énergie.
+        </p>
+      </section>
+      <section class="section-2" id="panorama">
+        <div class="section-2-part1">
+          <h2>PANORAMA</h2>
+        </div>
+        <div class="section-2-part2">
+          <p>Nombre de Data Centers dans le monde, par continent</p>
+          <div id="chartdiv"></div>
+          <div class="source">
+            <p>
+              Graphique réalisé par Paulin FAIVRE - Source :
+              <a href="https://www.datacentermap.com/datacenters/"
+                >DataCenterMap.com</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="section-2-part3">
+          <p>
+            Cette carte fait le point, en exposant le nombre de data centers
+            présents sur chaque continent. <br />
+            <br />
+            Les data centers regroupent les serveurs informatiques permettant de
+            stocker ou traiter des données numériques. Ils constituent le cœur
+            de notre utilisation des réseaux sociaux, de l’IA, du cloud, du
+            streaming, et plus largement, de l’ensemble des services en lignes.
+            <br />
+            <br />
+            <span class="highlighting-red"
+              >Selon les estimations, le nombre de data centers et leur
+              consommation énergétique risquent de doubler entre 2025 et
+              2030.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <div class="anim-robot">
+        <img
+          src="assets/img/animRobot.svg"
+          style="width: 150px; height: 150px"
+        />
+      </div>
+
+      <section class="section-3" id="enjeux-majeurs" style="margin-top: 0">
+        <h2>ENJEUX MAJEURS</h2>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="slide-right">
+                <div class="contener-graph">
+                  <canvas id="chart2"></canvas>
+                  <div class="source">
+                    <p>
+                      Graphique réalisé par Terence OSTERMANN - Sources :
+                      <a
+                        href="https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-centres-de-donnees-entre-2018-et-2023"
+                        >SDES.gouv.fr</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-left">
+                <h3>
+                  Evolution de la consommation électrique des Data Centers en
+                  France
+                </h3>
+                <p>
+                  Entre 2018 et 2025, la consommation électrique des data
+                  centers en France a augmenté de 41%, démontrant une forte
+                  croissance des usages du numérique.
+                  <br />
+                  Cette tendance devrait se poursuivre avec l’essor du cloud, du
+                  streaming et de l’intelligence artificielle, posant la
+                  question suivante : <br />
+                  <span class="highlighting-red">
+                    Notre réseau électrique sera-t-il capable de répondre à
+                    cette demande croissante ?
+                  </span>
+                </p>
+                <div class="info-supp" id="info-supp-bg-red">
+                  <p class="unistra-symbol">R</p>
+                  <p>
+                    L’ensemble des data centers mondiaux ont consommé autant
+                    d’électricité que les besoins de la France en 2023.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="slide-right">
+                <div class="contener-graph">
+                  <div id="chartdiv2"></div>
+                  <div class="source">
+                    <p>
+                      Carte réalisée par Toni GIANGRECO - Sources :
+                      <a
+                        href="https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-centres-de-donnees-entre-2018-et-2023"
+                        >SDES.gouv.fr</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-left">
+                <h3>
+                  Consommation électrique des Data Centers selon les
+                  départements français
+                </h3>
+                <p>
+                  La consommation électrique des Data Centers en France n’est
+                  pas la même selon les Départements.
+                  <span class="highlighting-red"
+                    >A elle seule, la région d’Ile-de-France comptabilise 64% de
+                    la consommation électrique totale.</span
+                  >
+                  <br />
+                  En Europe, la France est le deuxième pays consommateur
+                  d’électricité, juste après l’Allemagne, et devant les
+                  Pays-Bas.
+                </p>
+                <div class="info-supp" id="info-supp-bg-red">
+                  <p class="unistra-symbol">?</p>
+                  <p>
+                    21% des data centers les plus énergivores consomment à eux
+                    seuls 78% de l’électricité totale utilisée par ces
+                    infrastructures
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="slide-right">
+                <div class="contener-graph">
+                  <img
+                    src="assets/img/graph_eau2.svg"
+                    alt="Evolution de la consommation d’eau des Data Centers en France"
+                  />
+                  <div class="source">
+                    <p>
+                      Illustration réalisée par Paulin FAIVRE - Sources :
+                      <a
+                        href="https://next.ink/181389/consommation-des-datacenters-en-france-24-twh-delectricite-et-6-millions-de-m%C2%B3-deau/"
+                        >Next.ink</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-left">
+                <h3>
+                  Evolution de la consommation d’eau des Data Centers en France
+                </h3>
+                <p>
+                  En 2023, l’<span class="tooltip"
+                    >eau directe<span class="tooltip-text"
+                      >L’eau directe est celle utilisée pour refroidir les
+                      serveurs des data centers, directement prélevée dans les
+                      rivières ou nappes souterraines.</span
+                    ></span
+                  >
+                  prélevée par les Data Centers pour leur fonctionnement
+                  s’élevait à 681 000 m³. Cependant cette consommation directe
+                  reste faible comparée à l’<span class="tooltip"
+                    >eau indirecte consommée.<span
+                      class="tooltip-text"
+                      style="left: -50%"
+                      >L’eau indirecte correspond à l’eau utilisée pour produire
+                      l’électricité consommée par les data centers ou pour
+                      fabriquer les équipements informatiques.</span
+                    ></span
+                  >
+                  <br />
+                  La consommation d’eau des Data Centers est en constante
+                  augmentation. Chaque année, les volumes prélevés augmentent de
+                  plusieurs pourcents (+19% entre 2022 et 2023). Cette tendance
+                  souligne l’importance de mesures pour gérer durablement
+                  l’évolution de nos usages du numérique.
+                </p>
+                <div class="info-supp" id="info-supp-bg-red">
+                  <p class="unistra-symbol">u</p>
+                  <p>
+                    La quantité totale d’eau prélevée par les Data Centers en
+                    France (6 millions de m3) est égale à la consommation
+                    annuelle d’eau pour 100 000 personnes.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="slide-right">
+                <div class="contener-graph">
+                  <img
+                    src="assets/img/camion-graph.svg"
+                    alt="Les émissions de CO₂ des Data Centers"
+                  />
+                  <div class="source">
+                    <p>
+                      Illustration réalisée par Toni GIANGRECO - Sources :
+                      <a
+                        href="https://www.thegreenshot.io/fr/non-classe-fr/pollution-data-center/#les-principales-sources-de-pollution-des-data-centers:~:text=Pour%20mieux%20saisir,pollution%20bien%20tangible."
+                        >TheGreenShot.io</a
+                      >
+                      et
+                      <a
+                        href="https://opera-energie.com/consommation-energie-datacenter/#:~:text=Du%20c%C3%B4t%C3%A9%20des%20%C3%A9missions%20de%20gaz%20%C3%A0%20effet%20de%20serre%20(GES)%2C%20ces%20installations%20repr%C3%A9sentent%2025%C2%A0%25%20des%20%C3%A9missions%20mondiales%20li%C3%A9es%20au%20num%C3%A9rique%20et%2014%C2%A0%25%20des%20rejets%20de%20CO2%C2%A0caus%C3%A9s%20par%20le%20secteur%20en%202019%20en%20France%2C%20selon%20le%20S%C3%A9nat."
+                        >Opera-energie.com</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-left">
+                <h3>Les émissions de gaz à effet de serre des Data Centers</h3>
+                <p>
+                  Les émissions de CO₂ des Data Centers sont en forte croissance
+                  et elles pourraient presque tripler d’ici 2030, passant
+                  d’environ 200 Mt de CO₂ en 2024 à 600 Mt en 2030.
+                  <br />
+                  Selon l’ADEME,
+                  <span class="highlighting-red"
+                    >la part des Data Centers dans l’empreinte du numérique en
+                    France est passée de 16% à 46%</span
+                  >
+                  entre leurs deux études. Le secteur du numérique affiche la
+                  croissance la plus rapide, et cette tendance devrait
+                  s’accentuer dans les années à venir si aucune mesure n’est
+                  prise.
+                </p>
+                <div class="info-supp" id="info-supp-bg-red">
+                  <p class="unistra-symbol">D</p>
+                  <p>
+                    Les émissions de gaz à effet de serre des Data Centers en
+                    2025 sont comparables à celles du secteur des poids lourds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination-container">
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </section>
+
+      <div class="anim-robot-2">
+        <img
+          src="assets/img/animRobot2.svg"
+          style="width: 150px; height: 150px"
+        />
+      </div>
+
+      <section class="section-4" id="notre-impact" style="margin-top: 0">
+        <h2>NOTRE IMPACT</h2>
+        <div class="section-4-part1">
+          <div class="section-4-content1">
+            <video src="assets/video/box.mp4" autoplay loop muted playsinline>
+              <source src="movie.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="section-4-content2">
+            <p>
+              On en vient à se poser la question “pourquoi les Data Centers
+              ont-ils besoin de tant d’énergie ?” Ces derniers consomment
+              énormément de par le nombre démesuré de serveurs en fonctionnement
+              continu. Cela est dû à un
+              <span class="highlighting-red"
+                >fort volume de données en circulation</span
+              >, donc à un besoin considérable, de stockage, de calculs, et de
+              traitement.
+            </p>
+            <p>
+              En cause, l’expansion de l’intelligence artificielle, de la
+              cryptomonnaie, et surtout du divertissement. Nous avons donc un
+              impact sur ce volume de données. En effet, le volume de données
+              augmente de
+              <span class="highlighting-red">40% par an</span>, ce qui est très
+              alarmant quant aux répercussions environnementales.
+            </p>
+          </div>
+        </div>
+        <div class="section-4-part2">
+          <div class="case">
+            <p><span style="font-size: 48px">4 à 5</span> fois plus</p>
+            <p>
+              Ce que consomme un Data Center pour l’IA comparé à un classique
+            </p>
+          </div>
+          <div class="case">
+            <p><span style="font-size: 48px">945</span> TWh</p>
+            <p>Consommation électrique mondiale des Data Centers</p>
+            <p><span class="highlighting-red">Prévisions pour 2030 !</span></p>
+          </div>
+          <div class="case">
+            <p><span style="font-size: 48px">49</span> %</p>
+            <p>Part de l’IA dans la consommation des Data Centers</p>
+            <p><span class="highlighting-red">Prévisions pour 2030 !</span></p>
+          </div>
+          <div class="source">
+            <p>
+              Source :
+              <a
+                href="https://www.optima-energie.fr/blog/actualites/consommation-data-centers/#:~:text=les%20nouveaux%20centres.-,Impact%20des%20technologies%20modernes%20sur%20la%20consommation,49%25,-Consommation%20mondiale%20des"
+                >Optima-energie.fr</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section-5">
+        <div class="section-5-part1">
+          <h2>QUAND LE LOISIR CONSOMME DES KILOWATTS</h2>
+          <p>
+            Les utilisateurs passent
+            <span class="highlighting-red">jusqu’à 4h30 par jour</span> sur leur
+            téléphone, générant d’importants volumes de données mobiles. Ces
+            données doivent être traitées par des infrastructures numériques,
+            notamment les Datas Centers, qui nécessitent énormément d’énergie
+            pour fonctionner. <br />
+            Ce graphique affiche la répartition des usages des données mobiles
+            par types d’activité, permettant d’identifier quelles activités
+            sollicitent le plus les data centers. <br />
+            Ici, les applications vidéos représentent 75,9% de l’utilisation des
+            données mobiles. Cette activité est donc celle qui en demande le
+            plus aux Data Centers.
+          </p>
+
+          <div class="halo"></div>
+        </div>
+        <div class="section-5-part2">
+          <svg class="mobile-data" viewBox="0 0 598.8 378.71">
+            <g id="Graph">
+              <g
+                data-value="75.9"
+                data-title="Applications vidéo"
+                class="g-anim"
+              >
+                <path
+                  class="cls-8"
+                  d="M334.08,378.43l264.72.28c0-.09,0-.19,0-.28,0-145.22-119.5-264.72-264.72-264.72-52.4,0-103.64,15.56-147.2,44.7l147.2,220.02Z"
+                />
+                <path
+                  class="cls-8"
+                  id="icon1"
+                  d="M408.32,109.01l3.18-7.26c1.56.75,3.11,1.41,4.65,1.96,4.68,1.49,8.5,1.8,11.47.93,2.96-.87,5.29-3.12,6.99-6.76l-17.32-6.22c-11.63-4.17-15.46-11.78-11.5-22.81l8.93-24.89c3.96-11.03,11.75-14.46,23.38-10.29l43.36,15.56c11.63,4.17,15.47,11.78,11.51,22.81l-8.93,24.89c-3.96,11.03-11.75,14.46-23.39,10.29l-17.32-6.21c-1.01,3.89-.64,7.11,1.09,9.66,1.74,2.56,4.89,4.75,9.44,6.57,1.54.55,3.15,1.04,4.84,1.45l-2.16,7.62c-1.77-.44-3.64-1.02-5.61-1.72-8.69-3.22-14.06-7.75-16.11-13.6-5.31,3.21-12.33,3.3-21.09.25-1.97-.71-3.77-1.45-5.42-2.24ZM413.93,79.68c.92,2.02,2.91,3.58,5.99,4.68l43.36,15.56c3.08,1.1,5.61,1.17,7.6.2,1.99-.97,3.55-3.04,4.69-6.21l8.93-24.88c1.14-3.16,1.24-5.76.33-7.77-.92-2.02-2.91-3.58-5.99-4.68l-43.36-15.56c-3.08-1.1-5.61-1.17-7.6-.19-1.99.98-3.56,3.05-4.69,6.21l-8.93,24.89c-1.14,3.16-1.25,5.76-.33,7.77Z"
+                />
+              </g>
+              <g data-value="7.8" data-title="Réseaux" class="g-anim">
+                <path
+                  class="cls-5"
+                  d="M333.69,378.43l-288.17.21c0-.07,0-.14,0-.21,0-22.04,2.53-44.01,7.54-65.47l280.63,65.47Z"
+                />
+                <g id="icon7">
+                  <circle class="cls-4" cx="27.13" cy="327.63" r="3.51" />
+                  <circle class="cls-4" cx="36.87" cy="339.77" r="3.51" />
+                  <circle class="cls-4" cx="14.35" cy="354.95" r="3.51" />
+                  <circle class="cls-4" cx="23.14" cy="343.16" r="6.2" />
+                  <circle class="cls-4" cx="36.83" cy="352.81" r="3.28" />
+                  <circle class="cls-4" cx="10.73" cy="330.65" r="2.67" />
+                  <circle class="cls-4" cx="41.54" cy="331.53" r="2.67" />
+                  <circle class="cls-4" cx="5.83" cy="343.97" r="4.14" />
+                  <circle class="cls-4" cx="28.95" cy="361.6" r="2.87" />
+                  <circle class="cls-4" cx="3.38" cy="355.74" r="2.87" />
+                  <line
+                    class="cls-4"
+                    x1="5.64"
+                    y1="355.8"
+                    x2="11.55"
+                    y2="355.26"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="8.19"
+                    y1="346.7"
+                    x2="12.64"
+                    y2="352.68"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="16.08"
+                    y1="352.33"
+                    x2="20.01"
+                    y2="347.29"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="17.22"
+                    y1="356.12"
+                    x2="26.89"
+                    y2="360.5"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="28.24"
+                    y1="359.53"
+                    x2="24.63"
+                    y2="348.36"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="27.74"
+                    y1="346.51"
+                    x2="34.31"
+                    y2="351.28"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="37.02"
+                    y1="350.29"
+                    x2="37.35"
+                    y2="342.55"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="35.26"
+                    y1="337.46"
+                    x2="28.7"
+                    y2="329.62"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="26.34"
+                    y1="330.26"
+                    x2="24.39"
+                    y2="337.8"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="11.96"
+                    y1="331.9"
+                    x2="19.31"
+                    y2="339.67"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="12.68"
+                    y1="330.21"
+                    x2="24.31"
+                    y2="328.21"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="10.03"
+                    y1="332.47"
+                    x2="7.1"
+                    y2="340.56"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="9.21"
+                    y1="344.02"
+                    x2="17.63"
+                    y2="343.55"
+                  />
+                  <line
+                    class="cls-4"
+                    x1="29.83"
+                    y1="328.4"
+                    x2="39.93"
+                    y2="331.04"
+                  />
+                </g>
+              </g>
+              <g
+                data-value="2.7"
+                data-title="Mise à jour logicielles"
+                class="g-anim"
+                id="2"
+              >
+                <path
+                  class="cls-2"
+                  d="M333.69,378.59l-258.77-60.47c1.76-7.53,3.85-14.99,6.26-22.34s5.14-14.59,8.18-21.71l244.33,104.52Z"
+                />
+                <g id="Update">
+                  <g>
+                    <path
+                      class="cls-6"
+                      d="M71.04,284.67s-2.55-10.59-12.89-10.59c-5.96,0-9.49,4.38-11.41,8.08"
+                    />
+                    <polygon
+                      class="cls-11"
+                      points="43.77 279.74 44.78 287.25 50.78 282.62 43.77 279.74"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      class="cls-6"
+                      d="M45.71,290.84s3.21,9.49,12.87,9.49c5.38,0,8.73-3.76,10.64-7.09"
+                    />
+                    <polygon
+                      class="cls-11"
+                      points="72.13 295.76 71.36 288.22 65.21 292.65 72.13 295.76"
+                    />
+                  </g>
+                </g>
+              </g>
+              <g
+                data-value="1.2"
+                data-title="Applications audio"
+                class="g-anim"
+                id="3"
+              >
+                <path
+                  class="cls-7"
+                  d="M333.69,378.59L85.57,223.84c1.96-3.15,3.99-6.26,6.07-9.33s4.22-6.1,6.42-9.09l235.63,173.18Z"
+                />
+                <g id="Music_App" data-name="Music App">
+                  <path
+                    class="cls-7"
+                    id="icon3"
+                    d="M61.12,194.73l7.67,7.47s-4.64,1.91-1.54,6.38c4.07,3.52,8.77-1.04,5.84-5.28-3.56-3.53-6.21-6.18-6.21-6.18l2.85-11.21,4.43,4.32s-4.6,2.26-1.41,6.5c3.85,3.62,9.4-1.5,5.68-5.44l-13.04-12.7-4.26,16.15ZM67.94,184.48l-3.02,10.67-1.26-1.23,3.02-10.67,1.26,1.23Z"
+                  />
+                </g>
+              </g>
+              <g
+                data-value="0.5"
+                data-title="Partage de fichiers"
+                class="g-anim"
+              >
+                <path
+                  class="cls-3"
+                  d="M333.69,378.49L91.02,242.62c1.06-1.9,2.15-3.79,3.26-5.66s2.24-3.73,3.39-5.58l236.03,147.11Z"
+                />
+                <path
+                  class="cls-3"
+                  id="icon4"
+                  d="M79.69,222.13l-6.49,11.59-14.62-8.19,6.49-11.59,14.62,8.19ZM77.38,222.97l-11.82-6.62-4.67,8.35,11.82,6.62,4.67-8.35ZM62.82,224.32l1.1-1.97,2.58,1.45-1.1,1.97-2.58-1.45ZM67.27,226.82l3.43-6.13,1.28.72-3.43,6.13-1.28-.72ZM70.18,228.45l3.43-6.13,1.28.72-3.43,6.13-1.28-.72Z"
+                />
+              </g>
+              <g data-value="1.4" data-title="Navigation web" class="g-anim">
+                <path
+                  class="cls-9"
+                  d="M332.97,378.35l-262.59-112.39c2.02-4.73,4.17-9.4,6.45-14.01s4.68-9.16,7.2-13.64l248.94,140.05Z"
+                />
+                <path
+                  class="cls-9"
+                  id="icon5"
+                  d="M62.66,257.5l-2.09-1.07c.25-.45.47-.9.66-1.34.53-1.38.69-2.53.46-3.43-.23-.9-.9-1.65-2.02-2.25-1.02,1.91-2.34,3.23-3.96,3.97-1.62.74-3.4.91-5.33.49-1.91,3.11-3.55,4.37-4.91,3.79-.69-.3-1.06-1-1.11-2.12-.05-1.12.18-2.54.68-4.26-1.46-1.18-2.36-2.66-2.71-4.45-.35-1.79-.06-3.76.86-5.92.91-2.13,2.13-3.69,3.67-4.67,1.54-.98,3.24-1.37,5.11-1.15.9-1.55,1.77-2.69,2.61-3.43.84-.74,1.61-.96,2.3-.66,1.36.58,1.58,2.64.66,6.17,1.63,1.11,2.74,2.51,3.33,4.19.58,1.69.54,3.56-.14,5.61,1.2.42,2.2.4,3.02-.07.82-.47,1.54-1.38,2.17-2.72.19-.45.36-.91.51-1.41l2.22.77c-.16.52-.37,1.06-.61,1.63-1.1,2.51-2.54,4.02-4.31,4.53.86,1.63.76,3.71-.3,6.24-.24.57-.5,1.09-.76,1.57ZM52.31,244.81c1.09-2.55,1.92-4.6,2.49-6.14l-.48-.21c-2.13-.91-3.96-1.04-5.51-.38-1.54.66-2.7,1.9-3.49,3.74-.78,1.83-.88,3.53-.3,5.1.59,1.57,1.95,2.81,4.08,3.72l.48.21c.73-1.5,1.64-3.52,2.72-6.04ZM48.33,253.21l-.26-.11c-.32-.14-.77-.36-1.34-.66-.21.7-.35,1.31-.41,1.83-.06.52,0,.82.21.9.37.16.97-.49,1.8-1.95ZM55.56,250.53c1.1-.75,1.95-1.83,2.55-3.24.6-1.41.8-2.77.58-4.08-.22-1.31-.88-2.42-1.98-3.33-.64,1.84-1.4,3.78-2.28,5.84-.88,2.06-1.76,3.95-2.65,5.68,1.42.17,2.68-.12,3.78-.87ZM55.37,236.01l.26.11c.48-1.61.54-2.49.17-2.65-.2-.08-.46.07-.8.47-.33.4-.68.92-1.04,1.56.61.2,1.08.38,1.41.51Z"
+                />
+              </g>
+              <g
+                data-value="10.5"
+                data-title="Autres applications"
+                class="g-anim"
+              >
+                <path
+                  class="cls-12"
+                  d="M333.7,378.61L166.43,124.72c-15.03,9.9-29.16,21.12-42.21,33.53-13.05,12.4-24.97,25.94-35.62,40.45l245.09,179.91Z"
+                />
+                <path
+                  class="cls-12"
+                  id="icon2"
+                  d="M77.21,132.57l26.06,28.83s6,4.87,8.9-3.9c2.9-8.77,10.74-33.83,10.74-33.83,0,0,.6-6.29-5.92-6.55-6.21,1.41-35.93,7.55-35.93,7.55,0,0-6.42,1.59-3.85,7.89Z"
+                />
+              </g>
+              <g id="Inside">
+                <path
+                  class="cls-1"
+                  d="M333.69,378.59l-111.03-.08c.05-60.88,50.15-110.94,111.03-110.94s111.03,50.12,111.03,111.03h-111.03Z"
+                />
+                <text
+                  id="title-display"
+                  x="333.69"
+                  y="335"
+                  text-anchor="middle"
+                  fill="#333"
+                  font-size="18"
+                  font-weight="bold"
+                  opacity="0"
+                ></text>
+                <text
+                  id="value-display"
+                  x="333.69"
+                  y="360"
+                  text-anchor="middle"
+                  fill="#333"
+                  font-size="24"
+                  opacity="0"
+                ></text>
+              </g>
+            </g>
+          </svg>
+          <div class="source">
+            <p>
+              Graphique réalisé par Luan NGUYEN - Source :
+              <a
+                href="https://tridenstechnology.com/mobile-data-statistics/#:~:text=up%20in%202025%3A-,Activity,0.5%25,-Mobile%20Data%20Usage"
+                >TridensTechnology.com</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section-6">
+        <div class="section-6-part1">
+          <h2>UNE IA QUI BOIT PLUS QUE NOUS !</h2>
+          <p>
+            Le refroidissement des Data Centers, la production d’électricité, et
+            la fabrication de matériel sont les raisons pour lesquelles
+            l’Intelligence Artificielle nécessite des quantités d’eau
+            astronomiques. En 2023, la consommation d’eau de l’IA était de 560
+            milliards de litres.
+            <span class="highlighting-red"
+              >Une quantité supérieure à la consommation mondiale d’eau en
+              bouteille</span
+            >, de la même année, qui était de 446 milliards de litres. <br />
+            D’ici 2030, la consommation d’eau de l’IA, par le biais des Data
+            Centers, sera amenée à doubler.
+          </p>
+
+          <div class="halo"></div>
+        </div>
+        <div class="section-6-part2">
+          <img
+            src="assets/img/graph-eau.svg"
+            alt="Comparaison de la consommation d’eau"
+          />
+
+          <div class="source">
+            <p>
+              Graphique réalisé par Manoly WITTMANN - Source : LePoint.fr
+              <a
+                href="https://www.lepoint.fr/high-tech-internet/lia-consomme-plus-deau-que-lindustrie-mondiale-de-leau-en-bouteille-PV5JU4AK35EFJHFIBCS6WACSEQ/#:~:text=La%20croissance%20mondiale,milliards%20de%20litres."
+                >LePoint.fr</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section-7">
+        <div class="section-7-part1">
+          <h2>UNE IA SOUS HAUTE TENSION</h2>
+          <p>
+            L’expansion de l’Intelligence artificielle dans notre quotidien
+            entraine une consommation électrique toujours plus élevée. Et la
+            part de celle-ci dans la consommation électrique totale des Data
+            Centers ne cesse d’augmenter. Des prévisions annoncent qu’elle
+            pourrait atteindre 45% en 2035. <br />
+            <span class="highlighting-red"
+              >Certains Data Centers, dédiés uniquement à l’IA, consomment 4 à 5
+              fois plus que les Data Centers classiques.</span
+            >
+          </p>
+          <div class="info-supp info-v2" id="info-supp-bg-red">
+            <p
+              style="
+                font-family: &quot;Heavitas Neue&quot;;
+                font-weight: 800;
+                font-size: 16px;
+              "
+            >
+              Le saviez-vous ?
+            </p>
+            <p>
+              Une demande à l’Intelligence Artificielle consomme 10 fois plus
+              d’énergie qu’une recherche sur Google
+            </p>
+          </div>
+          <div class="halo"></div>
+        </div>
+        <div class="section-7-part2">
+          <p class="titre-graph-mobile">
+            Part de l’IA dans la consommation électrique mondiale des Data
+            Centers
+          </p>
+          <div class="graph-ia-container">
+            <img
+              class="graph-ia-petit"
+              src="assets/img/graph_IA_petit.svg"
+              alt="Part de 15% de l’IA dans la consommation électrique mondiale des Data Centers"
+            />
+            <img
+              class="graph-ia-moyen"
+              src="assets/img/graph_IA_moyen.svg"
+              alt="Part de 35% l’IA dans la consommation électrique mondiale des Data Centers"
+            />
+            <img
+              class="graph-ia-grand"
+              src="assets/img/graph_IA_grand.svg"
+              alt="Part de 45% de l’IA dans la consommation électrique mondiale des Data Centers"
+            />
+
+            <p class="titre-graph">
+              Part de l’IA dans la consommation électrique mondiale des Data
+              Centers
+            </p>
+          </div>
+          <div class="source">
+            <p>
+              Graphique réalisé par Amélie ZIROLI - Source :
+              <a
+                href="https://www.cio-online.com/actualites/lire-etude-l-impact-de-l-infrastructure-ia-sur-l-environnement-derape-severement-16579.html#:~:text=Selon%20ce%20dernier%2C%20la%20dynamique%20de%20l%27IA%2C%20principal%20moteur%20de%20la%20croissance%20de%20la%20fili%C3%A8re%20des%20datacenters%2C%20repr%C3%A9sente%20d%C3%A9j%C3%A0%2015%25%20de%20leur%20consommation%20%C3%A9lectrique%20mondiale.%20Une%20proportion%20qui%20pourrait%20atteindre%2035%25%20dans%20les%205%20prochaines%20ann%C3%A9es%2C%20voire%2045%25%20d%27ici%20%C3%A0%202035."
+                >CIO-online.com</a
+              >
+            </p>
+          </div>
+
+          <div class="info-supp info-v2-2" id="info-supp-bg-red">
+            <p
+              style="
+                font-family: &quot;Heavitas Neue&quot;;
+                font-weight: 800;
+                font-size: 16px;
+              "
+            >
+              Le saviez-vous ?
+            </p>
+            <p>
+              Une demande à l’Intelligence Artificielle consomme 10 fois plus
+              d’énergie qu’une recherche sur Google
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-8" id="changer-ses-habitudes">
+        <h2>CHANGER SES HABITUDES</h2>
+
+        <div class="video-motion">
+          <iframe
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/d-kqASUPXgg"
+            title="Comment améliorer sa sobriété numérique ?"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <div class="source">
+            <p>Vidéo en Motion Design réalisée par Manoly WITTMANN</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section-9"
+        id="agir-maintenant"
+        style="padding-bottom: 100px"
+      >
+        <div class="section-9-part1">
+          <h2>MAINTENANT, C’EST À VOTRE TOUR !</h2>
+          <p style="font-size: 36px; font-weight: 700; text-align: center">
+            AGIR DÈS MAINTENANT, C’EST POSSIBLE
+          </p>
+        </div>
+
+        <div class="section-9-part2">
+          <div class="part-left">
+            <svg
+              viewBox="0 0 591 366"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g class="fin-robot">
+                <path
+                  d="M489.267 229.381C491.935 228.74 495.439 228.385 499.16 228.419C499.206 227.423 499.16 226.415 499.103 225.419C498.977 223.369 499.103 221.492 499.275 219.465C499.389 218.125 499.217 216.178 497.798 215.491C496.378 214.804 494.065 216.465 493.183 217.495C491.248 219.762 491.912 222.385 490.71 224.869C490.16 225.992 489.45 227.022 488.912 228.144C488.683 228.625 488.488 229.129 488.362 229.656C488.66 229.553 488.958 229.461 489.278 229.393L489.267 229.381Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M518.947 249.969C518.638 250.531 518.317 251.08 517.997 251.63C520.985 250.496 523.882 249.042 526.333 246.969C527.34 246.122 528.302 245.126 528.715 243.866C529.127 242.618 528.875 241.061 527.81 240.282C526.527 239.343 524.73 239.847 523.241 240.431C522.726 240.637 522.211 240.866 521.695 241.072C521.627 244.072 520.424 247.267 518.958 249.958L518.947 249.969Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M528.325 230.183C528.394 228.866 527.73 227.435 526.505 226.965C525.016 226.404 523.413 227.366 522.142 228.316C520.298 229.69 518.523 231.133 516.794 232.633C518.065 233.458 519.176 234.42 520.023 235.53C520.894 236.664 521.375 237.946 521.581 239.298C523.562 237.706 525.394 235.897 526.837 233.801C527.581 232.713 528.245 231.5 528.314 230.183H528.325Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M515.764 232.015C516.84 230.538 517.791 228.969 518.523 227.274C519.039 226.06 519.451 224.744 519.268 223.438C519.084 222.133 518.145 220.862 516.84 220.644C515.271 220.381 513.886 221.64 512.821 222.831C511.115 224.732 509.489 226.702 507.954 228.728C507.828 228.9 507.702 229.06 507.576 229.232C510.577 229.805 513.416 230.709 515.764 232.015Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M454.663 293.035C455.418 292.898 456.14 292.749 456.781 292.612C480.988 287.402 505 273.592 517.802 251.962C517.447 250.771 517.126 249.717 516.817 249.145C515.535 246.82 513.645 244.736 511.183 243.763C508.859 242.835 506.237 242.95 503.763 243.328C493.916 244.839 485.007 250.118 477.312 256.37C476.259 257.229 475.228 258.099 474.209 258.992C470.373 262.359 465.392 266.39 463.102 271.027C461.796 273.672 461.212 276.604 460.514 279.443C459.781 282.398 458.579 285.238 456.976 287.825C456.495 289.715 455.773 291.558 454.663 293.047V293.035Z"
+                  fill="#FAC294"
+                />
+                <path
+                  d="M520.023 235.53C519.165 234.419 518.065 233.458 516.794 232.633C516.462 232.416 516.13 232.209 515.775 232.015C513.416 230.709 510.577 229.805 507.588 229.232C507.439 229.198 507.279 229.175 507.118 229.141C492.393 231.637 479.385 240.694 470.648 252.695C467.671 256.783 464.556 260.916 462.312 265.417C460.697 268.657 459.541 272.092 459.22 275.848C459.025 278.104 459.094 280.417 458.35 282.547C458.178 283.051 457.938 283.543 457.651 284.001C457.606 284.379 457.56 284.757 457.514 285.123C457.399 285.925 457.251 286.749 457.056 287.562C457.033 287.642 457.01 287.723 456.999 287.803C458.59 285.215 459.804 282.375 460.537 279.421C461.235 276.581 461.819 273.65 463.125 271.004C465.415 266.367 470.396 262.336 474.232 258.97C475.24 258.088 476.27 257.206 477.335 256.348C485.03 250.107 493.939 244.817 503.786 243.305C506.271 242.927 508.882 242.801 511.206 243.74C513.668 244.725 515.569 246.798 516.84 249.122C517.161 249.695 517.47 250.748 517.825 251.939C517.894 251.836 517.951 251.721 518.008 251.607C518.329 251.057 518.649 250.508 518.958 249.947C520.436 247.256 521.638 244.061 521.695 241.061C521.707 240.454 521.672 239.859 521.581 239.263C521.375 237.912 520.894 236.629 520.023 235.496V235.53Z"
+                  fill="#FBCEA9"
+                />
+                <path
+                  d="M507.107 229.152C504.485 228.683 501.771 228.454 499.149 228.419C495.427 228.385 491.935 228.74 489.255 229.381C488.935 229.461 488.637 229.541 488.339 229.645C484.228 231.053 482.133 234.774 479.213 237.958C475.698 241.771 471.965 245.401 468.037 248.802C467.911 248.905 467.797 249.019 467.671 249.122C464.167 252.145 460.514 254.985 456.735 257.653C456.38 259.897 455.968 262.142 455.487 264.363C457.663 270.65 458.407 277.417 457.651 284.024C457.938 283.566 458.178 283.074 458.35 282.57C459.094 280.44 459.025 278.115 459.22 275.871C459.541 272.115 460.697 268.68 462.312 265.439C464.556 260.939 467.671 256.806 470.648 252.718C479.396 240.717 492.393 231.66 507.118 229.164L507.107 229.152Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M444.185 295.372C444.185 295.372 444.151 295.429 444.139 295.452C446.556 296.597 449.453 296.746 451.811 295.521C452.968 294.914 453.907 294.055 454.663 293.036C455.773 291.547 456.495 289.715 456.976 287.814C456.999 287.734 457.022 287.654 457.033 287.574C456.93 287.436 456.815 287.322 456.701 287.207C456.025 286.6 454.594 285.673 453.3 285.364C452.59 285.192 451.914 285.215 451.422 285.57C450.827 286.005 450.495 286.692 450.163 287.345C448.628 290.345 446.59 293.082 444.174 295.417C444.174 295.395 444.174 295.372 444.174 295.349L444.185 295.372Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M456.712 287.207C456.827 287.31 456.941 287.436 457.044 287.574C457.239 286.761 457.388 285.948 457.502 285.135C457.56 284.757 457.594 284.379 457.64 284.012C458.396 277.405 457.651 270.627 455.476 264.352C454.64 268.199 453.632 272.001 452.43 275.745C451.559 278.459 450.598 281.138 449.533 283.783C448.273 286.944 446.876 290.047 445.353 293.081C444.964 293.849 444.563 294.616 444.162 295.372C444.162 295.395 444.162 295.417 444.162 295.44C446.59 293.104 448.617 290.356 450.151 287.368C450.483 286.715 450.815 286.028 451.411 285.593C451.892 285.238 452.567 285.215 453.289 285.387C454.582 285.696 456.014 286.612 456.689 287.23L456.712 287.207Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M361.236 343.957C361.545 344.518 361.877 345.068 362.221 345.594C369.927 352.534 379.58 357.286 389.783 359.129C395.978 360.251 402.356 360.297 408.573 359.312C412.398 358.133 416.039 356.392 419.314 354.045C423.643 350.942 427.204 346.694 429.528 341.907C414.402 348.068 376.718 349.201 361.236 343.957Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M456.277 260.905C448.422 264.729 440.097 267.672 431.567 269.779C426.07 271.142 420.494 272.161 414.86 272.859C401.68 274.485 388.145 274.222 374.92 273.1C359.232 271.76 344.197 270.054 329.666 265.153C329.644 271.245 330.09 277.348 330.995 283.383C331.224 284.883 331.487 286.394 331.762 287.883C338.094 292.566 344.575 297.055 351.572 300.639C369.836 309.983 394.649 313.796 414.711 307.967C414.963 307.899 415.215 307.818 415.467 307.738C424.765 304.91 434.67 294.868 441.494 288.272C446.968 282.982 451.995 277.234 456.495 271.096C456.552 267.695 456.483 264.294 456.254 260.905H456.277Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M382.557 338.048C371.118 337.235 359.759 334.98 348.892 331.304C350.862 334.418 352.969 337.476 355.236 340.43C356.301 341.827 358.408 343.007 361.236 343.957C376.718 349.201 414.39 348.068 429.528 341.907C432.299 340.774 434.326 339.48 435.299 338.025C437.212 335.186 438.998 332.266 440.658 329.289C438.975 329.941 437.269 330.571 435.551 331.155C418.57 336.949 400.443 339.308 382.546 338.037L382.557 338.048Z"
+                  fill="#BB926F"
+                />
+                <path
+                  d="M456.071 279.627C456.323 276.787 456.472 273.947 456.518 271.096C452.006 277.222 446.991 282.982 441.517 288.272C434.681 294.868 424.788 304.91 415.49 307.739C415.238 307.819 414.986 307.887 414.734 307.968C394.661 313.785 369.859 309.971 351.595 300.639C344.587 297.055 338.117 292.566 331.785 287.883C332.174 289.956 332.621 292.017 333.113 294.066C333.777 296.815 334.533 299.551 335.392 302.265C338.495 312.078 342.835 321.571 348.354 330.445C352.064 331.728 355.831 332.85 359.644 333.789C376.901 338.06 394.97 338.884 412.535 336.171C422.314 334.659 431.956 332.071 441.162 328.43C446.475 318.777 450.437 308.517 453.025 297.983C453.563 295.773 454.056 293.551 454.468 291.307C455.189 287.436 455.728 283.532 456.083 279.627H456.071Z"
+                  fill="#FBCEA9"
+                />
+                <path
+                  d="M412.524 336.159C394.959 338.873 376.889 338.048 359.633 333.777C355.82 332.827 352.053 331.716 348.343 330.434C348.526 330.72 348.709 331.018 348.892 331.304C359.759 334.979 371.107 337.235 382.557 338.048C400.455 339.319 418.581 336.96 435.563 331.166C437.28 330.582 438.975 329.953 440.67 329.3C440.83 329.014 441.002 328.716 441.162 328.43C431.944 332.071 422.314 334.659 412.535 336.17L412.524 336.159Z"
+                  fill="#203A73"
+                />
+                <path
+                  d="M329.678 265.141C344.209 270.042 359.232 271.748 374.931 273.088C388.157 274.222 401.692 274.485 414.871 272.848C420.494 272.149 426.082 271.13 431.578 269.767C440.109 267.661 448.422 264.718 456.289 260.893C456.231 260.034 456.151 259.176 456.083 258.317C456.083 258.282 456.083 258.259 456.083 258.225C456.014 257.446 455.945 256.668 455.854 255.889C435.609 258.477 350.198 261.042 329.838 259.656C329.804 260.447 329.781 261.237 329.758 262.015C329.735 262.725 329.712 263.447 329.701 264.157C329.701 264.477 329.701 264.798 329.701 265.13L329.678 265.141Z"
+                  fill="#FAC294"
+                />
+                <path
+                  d="M301.017 198.727C301.624 195.647 302.551 190.402 302.746 189.658C303.685 185.982 304.83 182.352 306.192 178.814C306.433 178.196 306.719 177.314 307.086 176.375C308.277 171.783 309.731 167.283 311.437 162.944C311.632 162.463 311.826 161.97 312.021 161.489C308.609 162.337 305.7 163.356 304.555 164.375C302.757 165.978 301.589 168.039 300.547 170.1C296.07 178.894 293.757 187.952 293.333 197.009C295.017 198.12 296.769 199.116 298.589 199.964C299.608 200.433 300.799 199.826 301.017 198.727Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M479.705 164.73C478.537 162.738 477.255 160.745 475.354 159.257C474.14 158.306 471.186 157.459 467.716 156.818C467.945 157.287 468.175 157.757 468.392 158.238C471.335 164.57 473.74 171.269 475.503 178.162C476.201 179.124 476.877 179.799 477.335 180.967C478.446 183.819 479.396 186.704 480.541 189.544C480.885 190.414 481.263 191.273 481.652 192.12C484.183 190.975 486.301 189.418 488.007 187.483C486.725 179.719 484.011 172.082 479.694 164.73H479.705Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M488.855 196.093C488.763 193.208 488.477 190.345 488.007 187.483C486.29 189.418 484.183 190.975 481.652 192.12C481.251 191.261 480.885 190.402 480.541 189.544C479.396 186.715 478.446 183.83 477.335 180.967C476.877 179.811 476.201 179.123 475.503 178.162C476.992 183.979 478.022 189.922 478.537 195.899C479.396 205.872 478.812 215.926 476.476 225.51C475.503 229.507 474.129 233.801 472.297 237.969C475.927 236.835 479.053 235.53 480.209 234.362C481.892 232.644 482.912 230.503 483.816 228.373C488.374 217.644 489.908 206.743 488.855 196.093Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M303.525 204.27C303.479 194.892 304.738 185.445 307.086 176.364C306.719 177.303 306.422 178.185 306.193 178.803C304.83 182.342 303.685 185.971 302.746 189.647C302.551 190.391 301.624 195.636 301.017 198.716C300.799 199.815 299.608 200.422 298.589 199.953C296.769 199.094 295.017 198.098 293.333 196.998C293.253 198.647 293.23 200.296 293.288 201.945C292.875 212.64 295.062 223.427 300.25 233.87C301.28 235.942 302.425 238.015 304.212 239.63C305.425 240.729 308.632 241.84 312.319 242.756C310.235 238.702 308.609 234.5 307.395 230.572C304.796 222.121 303.57 213.224 303.536 204.27H303.525Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M475.514 178.173C473.751 171.28 471.346 164.57 468.404 158.249C468.186 157.768 467.957 157.299 467.728 156.829C464.705 150.611 460.995 144.909 455.178 140.729C444.884 133.332 334.693 136.882 323.598 144.668C317.723 148.791 314.632 155.043 312.021 161.49C311.826 161.97 311.632 162.463 311.437 162.944C309.731 167.284 308.265 171.784 307.086 176.375C304.738 185.456 303.49 194.903 303.524 204.281C305.345 206.273 307.326 208.117 309.433 209.8C312.456 212.216 316.178 216.041 320.048 213.201C323.082 210.968 322.349 207.132 322.544 203.823C322.75 200.33 322.991 196.792 323.712 193.357C324.136 191.319 324.651 189.303 325.258 187.311C326.598 179.124 329.644 171.291 335.243 165.028C336.686 163.413 363.618 162.039 389.943 161.386C416.268 160.47 443.223 160.23 444.769 161.753C449.796 166.745 453.082 172.952 455.075 179.639C455.533 180.509 455.979 181.391 456.38 182.284C457.88 185.582 458.865 188.845 459.449 192.407L461.361 203.949C461.693 205.93 463.835 207.063 465.632 206.182C469.239 204.441 472.594 202.3 475.457 199.495C476.637 198.338 477.656 197.147 478.537 195.922C478.022 189.945 476.992 184.002 475.503 178.185L475.514 178.173Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M478.549 195.899C477.667 197.124 476.648 198.315 475.469 199.472C472.606 202.277 469.239 204.418 465.644 206.159C463.835 207.029 461.693 205.907 461.373 203.926L459.461 192.384C458.877 188.823 457.892 185.559 456.392 182.261C455.98 181.368 455.544 180.486 455.086 179.616C456.415 184.059 457.182 188.697 457.502 193.323C458.041 195.808 458.407 198.361 458.579 200.926C459.277 211.026 457.113 234.866 450.918 238.061C443.968 241.645 346.568 241.324 339.56 240.969C333.732 240.672 331.705 237.649 329.815 232.152C328.178 227.412 327.136 222.373 326.724 217.278C324.617 208.289 323.609 197.514 325.269 187.3C324.663 189.292 324.147 191.307 323.724 193.346C323.014 196.781 322.762 200.319 322.556 203.812C322.361 207.121 323.082 210.968 320.059 213.19C316.189 216.03 312.467 212.205 309.444 209.789C307.338 208.106 305.357 206.262 303.536 204.27C303.57 213.224 304.796 222.121 307.395 230.572C308.609 234.5 310.235 238.702 312.319 242.756C315.571 249.099 319.933 255.077 325.556 259.004C325.945 259.279 327.445 259.496 329.827 259.657C350.186 261.031 435.597 258.477 455.842 255.89C458.212 255.592 459.69 255.283 460.067 254.985C465.438 250.725 469.434 244.496 472.308 237.969C474.14 233.801 475.514 229.507 476.488 225.511C478.824 215.915 479.408 205.873 478.549 195.899Z"
+                  fill="#FBCEA9"
+                />
+                <path
+                  d="M448.124 234.465C446.487 235.496 419.051 236.801 392.222 237.58C365.393 238.404 337.934 238.748 336.239 237.809C333.308 236.194 329.231 228.007 326.712 217.266C327.113 222.362 328.166 227.4 329.804 232.14C331.705 237.637 333.732 240.66 339.548 240.958C346.556 241.324 443.968 241.633 450.907 238.049C457.102 234.854 459.254 211.014 458.567 200.914C458.396 198.349 458.029 195.807 457.491 193.311C458.831 212.606 452.567 231.648 448.124 234.453V234.465Z"
+                  fill="#FAC294"
+                />
+                <path
+                  d="M457.491 193.334C457.17 188.708 456.403 184.059 455.075 179.628C453.071 172.952 449.785 166.734 444.769 161.742C443.223 160.207 416.268 160.448 389.943 161.375C363.618 162.028 336.686 163.402 335.243 165.017C329.655 171.28 326.598 179.113 325.258 187.3C323.598 197.514 324.605 208.289 326.712 217.278C329.231 228.019 333.308 236.194 336.239 237.82C337.934 238.759 365.404 238.416 392.222 237.591C419.051 236.813 446.487 235.507 448.124 234.477C452.567 231.671 458.831 212.629 457.491 193.334Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M334.968 195.234C334.247 199.528 333.686 204.086 335.3 208.128C337.888 214.621 345.079 214.953 351.091 214.529C351.331 214.517 351.56 214.495 351.801 214.472C350.782 212.662 350.221 210.556 350.037 208.54C349.579 203.559 349.545 184.265 351.973 181.459C355.522 177.36 364.946 186.383 368.233 190.654C371.416 193.345 370.981 202.918 370.82 207.922C370.763 209.548 370.477 211.254 369.893 212.823C379.019 211.804 388.145 210.498 397.134 208.792C402.024 207.865 406.89 206.788 411.734 205.609C411.356 199.38 410.875 191.982 413.154 189.349C416.807 184.746 425.211 175.23 429.036 179.146C430.891 181.047 431.99 191.421 432.414 199.013C434.727 197.799 436.903 196.299 438.929 194.307C443.086 190.23 446.418 183.704 443.43 178.013C441.735 174.783 438.597 172.505 435.208 171.154C431.818 169.802 428.177 169.276 424.559 168.795C400.672 165.611 376.122 163.859 352.671 169.413C349.751 170.1 346.522 170.867 343.934 172.459C341.655 173.867 340.556 176.421 339.457 178.837C337.098 184.024 335.896 189.658 334.957 195.246L334.968 195.234Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M367.889 181.883C364.064 177.967 355.522 177.36 351.973 181.46C349.534 184.265 349.568 203.56 350.037 208.541C350.221 210.567 350.782 212.663 351.801 214.472C352.602 215.915 353.702 217.163 355.11 218.045C358.179 219.957 363.274 219.865 366.32 217.713C368.015 216.51 369.172 214.758 369.893 212.823C370.477 211.243 370.763 209.548 370.82 207.922C370.981 202.918 370.488 184.54 367.889 181.883Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M412.993 180.784C410.715 183.418 411.356 199.38 411.734 205.61C411.757 206.022 411.791 206.388 411.814 206.697C412.146 210.327 413.692 214.221 416.887 216.213C419.956 218.125 425.051 218.034 428.097 215.881C431.166 213.705 432.471 209.72 432.597 206.079C432.643 204.648 432.586 202.06 432.414 199.025C431.99 191.434 430.891 181.059 429.036 179.158C425.211 175.242 416.532 176.696 412.982 180.796L412.993 180.784Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M389.771 359.129C379.569 357.286 369.916 352.534 362.209 345.595C364.763 349.534 368.175 352.958 372.149 355.454C379.168 359.885 387.573 361.637 395.92 361.282C400.226 361.214 404.497 360.572 408.562 359.313C402.344 360.297 395.966 360.252 389.771 359.129Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M315.845 344.77C313.521 346.579 310.258 348.503 306.605 350.117C307.006 351.113 307.498 352.087 308.002 353.026C309.044 354.972 309.754 356.862 310.487 358.923C310.967 360.285 312.009 362.117 313.704 362.152C315.399 362.186 316.922 359.541 317.323 358.133C318.204 355.052 316.384 352.785 316.452 349.819C316.487 348.48 316.727 347.151 316.75 345.823C316.75 345.251 316.716 344.667 316.613 344.105C316.372 344.334 316.109 344.563 315.834 344.77H315.845Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M277.634 337.876C277.68 337.189 277.749 336.502 277.818 335.827C275.402 338.266 273.226 340.979 271.749 344.094C271.142 345.377 270.649 346.774 270.798 348.182C270.947 349.59 271.898 350.999 273.283 351.285C274.966 351.629 276.489 350.335 277.68 349.098C278.104 348.663 278.493 348.216 278.905 347.781C277.634 344.815 277.382 341.163 277.623 337.876H277.634Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M279.821 349.488C278.596 351.938 277.611 354.503 277.131 357.217C276.879 358.614 276.776 360.091 277.291 361.419C277.806 362.736 279.1 363.847 280.508 363.755C282.215 363.641 283.348 361.992 284.173 360.492C285.352 358.328 286.451 356.118 287.471 353.885C285.856 353.644 284.344 353.198 283.016 352.499C281.654 351.778 280.612 350.747 279.81 349.511L279.821 349.488Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M288.753 354.011C288.352 355.935 288.135 357.904 288.18 359.874C288.215 361.294 288.398 362.759 289.165 363.95C289.932 365.141 291.41 365.977 292.784 365.599C294.433 365.153 295.223 363.309 295.738 361.672C296.562 359.061 297.272 356.404 297.868 353.725C297.914 353.507 297.959 353.278 298.017 353.061C294.833 353.828 291.65 354.217 288.764 354L288.753 354.011Z"
+                  fill="#7E0F44"
+                />
+                <path
+                  d="M280.531 337.751C282.822 339.457 285.604 340.636 288.444 340.499C291.135 340.373 293.643 339.091 295.898 337.613C304.853 331.751 311.208 322.602 315.937 313.075C316.59 311.769 317.208 310.452 317.804 309.136C320.048 304.132 323.128 297.971 323.3 292.417C323.392 289.246 322.659 286.131 322.075 283.039C321.559 280.303 321.433 277.486 321.651 274.703C321.044 272.195 320.758 269.527 321.273 267.111C320.586 267.581 319.956 268.05 319.395 268.463C298.177 284.276 280.932 308.311 277.921 334.991C278.963 336.171 279.902 337.281 280.543 337.762L280.531 337.751Z"
+                  fill="#FCDABF"
+                />
+                <path
+                  d="M324.101 313.67C325.189 308.346 326.392 302.918 326.575 297.513C326.701 293.62 326.3 289.75 324.949 285.937C324.136 283.646 323.037 281.413 322.808 278.997C322.785 278.791 322.773 278.585 322.773 278.379C322.51 277.612 322.246 276.845 322.017 276.077C321.891 275.665 321.788 275.253 321.685 274.829C321.685 274.783 321.662 274.738 321.651 274.692C321.433 277.474 321.559 280.28 322.075 283.028C322.659 286.12 323.391 289.246 323.3 292.406C323.128 297.96 320.059 304.132 317.804 309.124C317.208 310.441 316.59 311.758 315.937 313.063C311.208 322.602 304.853 331.739 295.898 337.602C293.643 339.079 291.146 340.362 288.444 340.488C285.593 340.625 282.81 339.434 280.531 337.74C279.879 337.259 278.951 336.148 277.909 334.969C277.875 335.243 277.852 335.53 277.818 335.804C277.749 336.491 277.68 337.167 277.634 337.854C277.394 341.14 277.634 344.793 278.917 347.759C279.18 348.366 279.478 348.927 279.821 349.465C280.623 350.702 281.665 351.732 283.028 352.454C284.356 353.164 285.867 353.599 287.482 353.839C287.894 353.897 288.318 353.954 288.753 353.988C291.639 354.206 294.81 353.828 298.005 353.049C298.429 352.946 298.853 352.832 299.288 352.717C312.376 343.683 320.941 329.14 324.101 313.647V313.67Z"
+                  fill="#FBCEA9"
+                />
+                <path
+                  d="M322.773 278.378C322.773 278.585 322.785 278.791 322.808 278.997C323.037 281.413 324.136 283.646 324.949 285.936C326.3 289.749 326.712 293.619 326.575 297.513C326.392 302.917 325.189 308.345 324.101 313.67C320.93 329.174 312.376 343.716 299.288 352.739C301.795 352.052 304.28 351.148 306.605 350.117C310.258 348.503 313.521 346.579 315.845 344.77C316.12 344.552 316.384 344.335 316.624 344.106C320.014 340.899 320.403 336.319 321.846 331.911C323.586 326.609 325.613 321.399 327.937 316.326C328.006 316.166 328.086 316.005 328.155 315.845C330.102 311.608 332.254 307.475 334.59 303.444C333.754 300.513 333.033 297.547 332.415 294.57C328.178 289.875 324.892 284.344 322.785 278.39L322.773 278.378Z"
+                  fill="#FAC294"
+                />
+                <path
+                  d="M321.651 274.692C321.651 274.692 321.674 274.783 321.685 274.829C321.983 274.944 322.304 275.001 322.613 274.978C323.563 274.921 324.903 274.428 325.888 273.707C326.357 273.375 326.735 272.985 326.964 272.585C327.285 272.012 327.365 271.337 327.457 270.684C327.846 267.833 328.602 265.027 329.678 262.359C329.712 261.592 329.758 260.825 329.804 260.058C327.159 260.195 324.571 261.329 322.945 263.401C322.086 264.512 321.548 265.76 321.262 267.1C320.746 269.516 321.021 272.195 321.64 274.692H321.651Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M329.644 263.39C329.644 263.046 329.655 262.691 329.666 262.348C328.579 265.016 327.823 267.821 327.445 270.672C327.353 271.325 327.285 272.001 326.953 272.573C326.724 272.974 326.334 273.363 325.876 273.695C324.892 274.405 323.563 274.909 322.601 274.966C322.281 274.978 321.96 274.932 321.674 274.818C321.777 275.241 321.891 275.653 322.006 276.066C322.235 276.844 322.487 277.611 322.762 278.367C324.857 284.322 328.155 289.852 332.392 294.547C331.922 292.326 331.51 290.104 331.167 287.86C330.915 286.245 330.674 284.619 330.479 282.993C329.701 276.478 329.426 269.917 329.644 263.378V263.39Z"
+                  fill="#7E0F44"
+                />
+              </g>
+              <g class="fin-coeur">
+                <path
+                  d="M551.055 128.019C551.055 128.019 550.585 111.828 540.028 106.206C532.94 102.438 526.184 103.583 521.409 106.034C519.268 107.133 517.516 108.507 516.325 109.813C511.996 114.553 510.577 120.84 511.87 128.924L526.699 186.109C527.237 187.506 528.909 188.078 530.18 187.288L581.125 151.528C592.484 143.168 595.243 124.573 580.815 118.63C580.415 118.469 580.025 118.252 579.59 118.149C563.181 114.473 551.055 128.019 551.055 128.019Z"
+                  fill="#FF1D44"
+                />
+                <path
+                  d="M520.424 106.583C520.424 106.583 523.459 191.994 538.013 181.78C529.482 187.769 527.718 190.036 526.195 184.185C524.672 178.334 512.535 131.512 512.535 131.512C512.535 131.512 506.386 115.034 520.413 106.583H520.424Z"
+                  fill="#7E0F44"
+                />
+              </g>
+
+              <path
+                d="M177.36 291.638L178.024 282.787L152.123 286.302L149.478 266.848L132.393 269.172L126.359 224.789L186.544 216.613L188.353 229.942L214.037 226.449L220.907 276.959L202.311 279.489L205.277 282.81L200.353 286.875L185.032 269.149L184.07 286.245L190.174 282.02L194.502 285.696L199.334 299.482L192.636 301.704L188.502 289.783L182.502 293.997L177.36 291.627V291.638ZM148.642 260.733L145.252 235.793L181.254 230.904L180.28 223.701L134.283 229.953L138.645 262.084L148.642 260.721V260.733ZM208.758 240.74L207.785 233.537L153.188 240.958L154.161 248.16L208.758 240.74ZM178.483 276.489L179.33 264.225L186.452 261.832L197.296 273.936L212.984 271.806L209.594 246.866L154.997 254.286L158.386 279.226L178.483 276.501V276.489Z"
+                fill="#FF1D44"
+                class="fin-icon1"
+              />
+              <path
+                d="M36.3217 354.159C33.7453 351.675 31.8559 348.583 30.6651 344.884L0 338.93L12.2866 275.688L62.4408 285.421L56.5093 315.983C57.6201 315.983 58.6964 316.074 59.7614 316.28C62.2462 316.761 64.3531 317.872 66.0707 319.612C67.7998 321.342 68.9334 323.632 69.4945 326.46L71.0403 332.174C72.2083 336.376 72.4488 340.258 71.7617 343.808C71.0747 347.358 69.4143 350.369 66.8036 352.843C64.1813 355.316 60.6202 357.182 56.0971 358.442C52.4443 359.427 48.9519 359.598 45.6083 358.946C41.9898 358.247 38.8867 356.644 36.3217 354.159ZM28.8673 338.231L26.5657 329.609L9.74457 326.346L8.21017 334.224L28.8673 338.231ZM24.7565 322.956L22.89 316.074C22.2831 313.899 22.1343 311.986 22.4549 310.349C23.0847 307.085 25.5008 304.898 29.6917 303.799C31.7185 303.238 33.5048 303.101 35.0736 303.41C38.4057 304.062 40.6615 306.524 41.8181 310.795L44.0166 318.845L48.9175 317.483L54.2307 290.115L18.138 283.108L10.924 320.265L24.7679 322.956H24.7565ZM28.9818 314.276L36.5965 341.06C37.4897 344.403 38.8981 347.048 40.799 349.007C42.6998 350.965 44.9327 352.19 47.4862 352.682C49.4786 353.072 51.8145 352.934 54.5284 352.281C60.3797 350.621 63.7577 347.449 64.6623 342.754C65.1203 340.418 64.9485 337.476 64.1699 333.926L62.8416 328.258C61.9026 325.132 60.185 323.323 57.7117 322.842C56.4292 322.59 54.9406 322.704 53.223 323.185L45.7228 325.372L39.3104 327.113L35.3828 312.65C35.0621 311.631 34.7186 310.864 34.3407 310.349C33.9629 309.834 33.4819 309.524 32.9208 309.41C32.4285 309.318 31.8674 309.353 31.2376 309.524C30.4589 309.742 29.8521 309.994 29.4284 310.28C29.0047 310.566 28.7413 310.99 28.6268 311.563C28.5123 312.135 28.6268 313.04 28.9818 314.288V314.276Z"
+                fill="#FF1D44"
+                class="fin-icon2"
+              />
+              <path
+                d="M272.241 33.9743C274.016 24.8137 279.73 21.1724 289.394 23.0503L304.303 25.9474L306.616 24.2984C309.983 21.7907 312.834 20.1533 315.193 19.3861C317.552 18.6303 320.288 18.5502 323.414 19.1571L328.315 20.1075C331.441 20.7144 333.949 21.8136 335.85 23.3938C337.751 24.974 339.789 27.5734 341.965 31.1574L343.488 33.5506L348.812 34.5812C358.465 36.4591 362.404 41.9669 360.629 51.1275L354.755 81.3689L339.743 78.4604L341.026 72.4144L348.904 73.9488L353.599 49.7763C354.114 47.1541 353.885 45.1044 352.911 43.6273C351.95 42.1501 350.186 41.1654 347.633 40.6615L338.907 38.9668L335.942 33.7567C334.625 31.4437 333.285 29.6917 331.934 28.5009C330.583 27.3214 328.979 26.5428 327.136 26.1878L322.235 25.2374C320.391 24.8824 318.617 24.9969 316.922 25.5809C315.227 26.1764 313.326 27.2985 311.242 28.9589L306.536 32.6804L288.226 29.1192C285.673 28.6268 283.669 28.8787 282.215 29.8864C280.772 30.8941 279.787 32.7147 279.283 35.337L274.588 59.5094L296.093 63.689C295.91 61.227 296.082 58.6392 296.608 55.9368C297.879 49.4099 300.696 44.5433 305.082 41.3371C309.456 38.1424 315.09 37.2034 321.972 38.5432C328.922 39.8943 333.892 42.883 336.858 47.5091C339.823 52.1352 340.671 57.7231 339.411 64.25C338.151 70.7083 335.3 75.529 330.857 78.7238C326.403 81.9071 320.735 82.8346 313.853 81.4948C309.811 80.7047 306.444 79.3536 303.753 77.4413C301.074 75.5176 299.116 73.1473 297.891 70.3304L266.378 64.2157L272.253 33.9743H272.241ZM290.116 33.585L293.975 39.3104L288.249 43.1693L284.493 37.4668L290.104 33.585H290.116ZM305.563 69.2311C307.75 72.1968 311.048 74.1091 315.445 74.9565C319.556 75.758 323.151 75.1626 326.231 73.1816C329.3 71.2006 331.315 67.7654 332.266 62.8645C333.228 57.8949 332.644 53.91 330.502 50.9214C328.361 47.9328 325.155 46.0205 320.895 45.196C316.636 44.3716 312.948 44.9441 309.845 46.9136C306.731 48.8832 304.704 52.3642 303.731 57.3338C302.769 62.3034 303.376 66.2654 305.563 69.2311ZM337.751 12.4469L332.22 11.3706L334.545 0L340.075 1.07637L337.751 12.4469ZM350.667 5.67956L354.915 9.37815L347.14 18.138L342.995 14.4623L350.667 5.67956ZM360.801 18.9166L362.645 24.2412L351.537 27.9398L349.785 22.7411L360.801 18.9166Z"
+                fill="#FF1D44"
+                class="fin-icon3"
+              />
+              <path
+                d="M78.552 77.2464L77.4871 71.0287C78.8612 70.8455 80.178 70.605 81.4376 70.2958C85.1934 69.2309 87.8729 67.7652 89.4645 65.8873C91.0562 64.0094 91.6173 61.5017 91.1478 58.3413L76.9145 61.7879C67.3532 64.1124 61.479 60.7345 59.2804 51.6655L54.3223 31.2145C52.1237 22.1455 55.7994 16.4545 65.3608 14.1414L100.984 5.49615C110.545 3.17165 116.42 6.54962 118.618 15.6186L123.576 36.0696C125.775 45.1386 122.099 50.8296 112.538 53.1426L98.3045 56.5893C99.3351 59.6123 100.984 61.5933 103.263 62.5322C105.541 63.4712 108.587 63.5513 112.412 62.7727C113.671 62.4635 114.954 62.0856 116.259 61.6162L118.16 67.6278C116.786 68.1087 115.297 68.5439 113.683 68.9332C106.492 70.605 100.938 69.9408 97.022 66.9522C94.9037 71.4065 90.2661 74.544 83.1208 76.3533C81.5063 76.7426 79.9719 77.0403 78.5405 77.2464H78.552ZM69.4258 55.2954C70.9144 56.2343 72.9297 56.3946 75.4603 55.7878L111.084 47.1424C113.614 46.5241 115.32 45.4592 116.225 43.9477C117.118 42.4247 117.255 40.3636 116.626 37.7643L111.668 17.3133C111.038 14.714 109.973 12.9391 108.484 12.0002C106.996 11.0612 104.98 10.9009 102.45 11.5078L66.8265 20.1531C64.2958 20.7714 62.5782 21.8363 61.6851 23.3478C60.7919 24.8708 60.6545 26.9319 61.2843 29.5312L66.2425 49.9822C66.8723 52.5815 67.9372 54.3564 69.4258 55.2954Z"
+                fill="#FF1D44"
+                class="fin-icon4"
+              />
+              <path
+                d="M234.683 150.772L163.768 136.996L172.311 93.0256L243.225 106.801L234.683 150.772ZM228.831 143.34L233.858 117.461L221.606 124.252C218.194 126.244 214.919 127.779 211.758 128.855C208.598 129.943 205.357 130.149 202.025 129.508C198.682 128.855 195.762 127.447 193.243 125.259C190.723 123.072 188.25 120.427 185.834 117.301L177.005 106.412L171.979 132.29L228.831 143.329V143.34ZM193.735 116.408C196.792 120.026 199.987 122.156 203.319 122.798C206.651 123.45 210.419 122.66 214.598 120.462L232.141 110.946L181.036 101.018L193.735 116.408Z"
+                fill="#FF1D44"
+                class="fin-icon5"
+              />
+
+              <g class="fin-icon6">
+                <path
+                  d="M45.6884 141.554L16.3631 147.463C8.70253 149.009 3.75582 156.463 5.29022 164.124L12.4469 199.632C13.9928 207.293 21.4472 212.24 29.1077 210.705L70.2502 202.415C77.9107 200.869 82.8574 193.415 81.323 185.754L75.9069 158.891"
+                  stroke="#FF1D44"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M38.0508 195.017L41.6577 177.452L45.8258 157.195C45.8258 157.195 45.9518 157.127 45.9747 157.172L56.4063 174.486L65.4523 189.498"
+                  stroke="#FF1D44"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M43.0547 177.165L55.1009 174.737"
+                  stroke="#FF1D44"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M24.3443 161.489L31.375 196.357"
+                  stroke="#FF1D44"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M60.666 138.531C59.6469 141.291 51.6428 142.596 52.1581 145.161C52.7077 147.898 59.8301 146.661 62.1889 148.184C64.5478 149.707 67.3074 157.413 69.1739 157.035C71.0404 156.658 70.8686 147.967 71.9679 146.352C73.0671 144.737 81.2544 141.566 80.8193 139.653C80.3841 137.741 72.9755 138.291 70.5365 136.882C68.0975 135.474 65.899 127.504 63.5859 127.974C61.0324 128.489 61.5706 135.691 60.666 138.531Z"
+                  fill="#FF1D44"
+                  stroke="#FF1D44"
+                  stroke-miterlimit="10"
+                />
+                <path
+                  d="M72.8954 127.412C72.5519 128.351 69.8495 128.786 70.0212 129.657C70.2045 130.584 72.6206 130.16 73.4107 130.676C74.2008 131.191 75.1397 133.79 75.7695 133.664C76.3993 133.538 76.342 130.596 76.7085 130.046C77.0749 129.496 79.846 128.431 79.6971 127.779C79.5482 127.126 77.0405 127.321 76.2161 126.84C75.3916 126.359 74.6473 123.668 73.8687 123.828C73.0099 124 73.1816 126.439 72.8839 127.401L72.8954 127.412Z"
+                  fill="#FF1D44"
+                  stroke="#FF1D44"
+                  stroke-miterlimit="10"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="part-right">
+            <p style="font-size: 24px; color: #ff1d44; font-weight: 800">
+              Penser aux conséquences
+            </p>
+            <p>
+              À l’heure où l’on remplace les tâches les plus banales par des
+              requêtes ChatGPT, où l’on ne prend pas le temps de vider sa
+              messagerie, ou encore d’optimiser notre façon de travailler, nous
+              ne pouvons plus fermer les yeux sur les conséquences de nos
+              habitudes. <br />
+              Sans forcément le savoir, nous participons au réchauffement
+              climatique, à l’exploitation de ressources et matériaux précieux,
+              et à l’assèchement de nos terres. <br />
+              C’est pourquoi nous vous invitons à passer le message autour de
+              vous. Stocker les données dans un disque dur externe, trier ses
+              mails, ou réduire ses demandes à l’Intelligence Artificielle.
+              <br />
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Toujours est-il que les nouvelles technologies seront toujours
+          présentées comme révolutionnaire et indispensable pour nous, mais
+          jamais il nous est révélé à quel prix nous les utilisons.
+          <span class="highlighting-red"
+            >C’est à la bienveillance de tous que nous devons les utiliser, de
+            manière convenable et en connaissance des causes.</span
+          >
+        </p>
+      </section>
+    </main>
+
+    <div
+      class="transition-gradient"
+      style="rotate: 180deg; height: 250px"
+    ></div>
+
+    <footer>
+      <p>
+        Site web à but non lucratif réalisé par : <br />
+        ZIROLI Amélie - OSTERMANN Terence - FAIVRE Paulin - WITTMANN Manoly -
+        GIANGRECO Toni - NGUYEN Luan.
+      </p>
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 20px;
+          justify-content: center;
+          flex-wrap: wrap-reverse;
+        "
+      >
+        <p>&copy; 2026 - Tous droits réservés.</p>
+        <img src="assets/img/logoUnistra.svg" alt="Logo Unistra" />
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/anim.js"></script>
+    <script src="js/graphPaulin.js"></script>
+    <script src="js/graphToni.js"></script>
+    <script src="js/graphTerence.js"></script>
+    <script src="js/graphLuan.js"></script>
+  </body>
+</html>
